@@ -52,7 +52,7 @@ main h2{
 
 main p{
     font-size: 18px;
-    line-height: S1.6;
+    line-height: 1.6;
 }
 
 .button{
@@ -197,7 +197,7 @@ main p{
     text-align: left;
 }
 
-.deal-model-content h2{
+.deal-modal-content h2{
     margin-top: 0;
     text-align: center;
 }
@@ -215,7 +215,7 @@ main p{
 
 .deal-toppings{
     display: grid;
-    grid-display-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 22px;
 }
