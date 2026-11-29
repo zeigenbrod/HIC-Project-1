@@ -13,6 +13,8 @@ function addSpecialityPizza(name, toppings, price){
 
     saveCart(cart);
 
+    updateFloatingCart();
+
     const messageId = name.toLowerCase().includes("margherita") ? "margherita-message" : "pepperoni-message";
     const message = document.getElementById(messageId);
     if(message){
@@ -45,9 +47,39 @@ document.querySelectorAll(".drink-button").forEach(function(button) {
 
         saveCart(cart);
 
+        updateFloatingCart();
+
         const message = button.nextElementSibling;
         if (message) {
             message.textContent = drink + " added to your cart!";
         }
     });
 });
+
+// Update the floating cart shortcut
+// Update the floating cart shortcut
+function updateFloatingCart() {
+    const cart = getCart();
+
+    let subtotal = 0;
+
+    for (let i = 0; i < cart.length; i++) {
+        subtotal += cart[i].price;
+    }
+
+    const countElement = document.getElementById("floatingCartCount");
+    const totalElement = document.getElementById("floatingCartTotal");
+
+    if (countElement) {
+        countElement.textContent = "Your Cart (" + cart.length + ")";
+    }
+
+    if (totalElement) {
+        totalElement.textContent = money(subtotal);
+    }
+}
+
+// Listen for cart updates
+window.addEventListener("storage", updateFloatingCart);
+
+updateFloatingCart();

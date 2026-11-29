@@ -1,5 +1,7 @@
 // Display cart items and totals
 
+
+// Display cart items and totals
 function renderCart() {
     const cartItems = document.getElementById("cartItems");
 
@@ -8,14 +10,11 @@ function renderCart() {
     }
 
     const cart = getCart();
-    cartItems.innerHTML = "";
 
     let subtotal = 0;
+    let itemsHTML = "";
 
-    if (cart.length === 0) {
-        cartItems.innerHTML = "<p>Your cart is empty.</p>";
-    }
-
+    // Build all cart items before updating the page
     for (let i = 0; i < cart.length; i++) {
         const item = cart[i];
         subtotal += item.price;
@@ -24,6 +23,7 @@ function renderCart() {
             "<div class='cart-item'>" +
             "<h4>" + (item.name || (item.size + " Pizza")) + "</h4>";
 
+        // Display drinks differently from pizzas
         if (item.type === "drink") {
             itemHTML +=
                 "<p>Price: " + money(item.price) + "</p>";
@@ -45,8 +45,12 @@ function renderCart() {
             "<button onclick='removePizza(" + i + ")'>Remove</button>" +
             "</div>";
 
-        cartItems.innerHTML += itemHTML;
+        // Add the item to the string instead of updating the page
+        itemsHTML += itemHTML;
     }
+
+    // Update the page only once
+    cartItems.innerHTML = itemsHTML || "<p>Your cart is empty.</p>";
 
     let tax = subtotal * 0.0675;
     let total = subtotal + tax;
@@ -60,6 +64,7 @@ function renderCart() {
     document.getElementById("total").textContent =
         "Total: " + money(total);
 }
+
 
 // Remove a pizza
 function removePizza(index) {

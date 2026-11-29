@@ -38,11 +38,25 @@
       <p id="tax">Tax: $0.00</p>
       <p id="total" class="price">Total: $0.00</p>
 
-      <button class="button" onclick="undoCartAction()">Undo Last Action</button>
-      <button class="button" onclick="clearCart()">Clear Cart</button>
-      <a href="customize.html" class="button">Add More to Order</a>
-      <a href="checkout.html" class="button">Proceed to Checkout</a>
+      <div class="cart-actions">
+          <a href="checkout.html" class="button checkout-button">
+              Proceed to Checkout
+          </a>
 
+          <div class="secondary-actions">
+              <button class="button" onclick="undoCartAction()">
+                  Undo Last Action
+              </button>
+
+              <button class="button" onclick="clearCart()">
+                  Clear Cart
+              </button>
+          </div>
+
+          <a href="menu.html" class="add-more-link">
+              + Add More to Order
+          </a>
+      </div>
       <p id="message"></p>
 
     </section>
@@ -53,4 +67,3 @@
 </body>
 
 </html>
-```
