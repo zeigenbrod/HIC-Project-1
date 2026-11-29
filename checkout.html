@@ -39,6 +39,7 @@
       <p id="tax">Tax: $0.00</p>
       <p id="total" class="price">Total: $0.00</p>
 
+
       <h3>Delivery Information</h3>
 
       <p>
@@ -48,15 +49,32 @@
       </p>
 
       <p>
-        <label for="address">Delivery Address:</label><br>
-        <input type="text" id="address" name="address" placeholder="123 Main St"
-          autocomplete="street-address" required>
+        <label for="address">Street Address:</label><br>
+        <input type="text" id="address" name="address"
+          placeholder="123 Main St" autocomplete="street-address" required>
       </p>
 
       <p>
         <label for="city">City:</label><br>
-        <input type="text" id="city" name="city" placeholder="Kent"
-          autocomplete="address-level2" required>
+        <input type="text" id="city" name="city"
+          placeholder="Kent" autocomplete="address-level2" required>
+      </p>
+
+      <p>
+        <label for="state">State:</label><br>
+        <input type="text" id="state" name="state"
+          placeholder="OH" maxlength="2" pattern="[A-Za-z]{2}"
+          title="Enter a two-letter state abbreviation"
+          autocomplete="address-level1" required>
+      </p>
+
+      <p>
+        <label for="zip">ZIP Code:</label><br>
+        <input type="text" id="zip" name="zip"
+          placeholder="44240" maxlength="10"
+          pattern="[0-9]{5}(-[0-9]{4})?"
+          title="Enter a valid ZIP code, such as 44240"
+          autocomplete="postal-code" required>
       </p>
 
       <p>
@@ -66,6 +84,7 @@
           title="Enter a 10-digit phone number like 123-456-7890"
           placeholder="123-456-7890" autocomplete="tel-national" required>
       </p>
+
 
       <h3>Payment Information</h3>
 
